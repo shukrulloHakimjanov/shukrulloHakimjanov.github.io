@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shukrullo Hakimjanov — sketchbook</title>
+  <meta name="description" content="Personal homepage of Shukrullo Hakimjanov, IT student at Inha University in Tashkent and Java backend developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Apply saved theme before paint to avoid a flash */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+</head>
+<body>
+  <!-- SVG filter that makes edges look hand-drawn -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+    </filter>
+  </svg>
+
+  <header class="topbar">
+    <a class="logo" href="#top">Shukrullo<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+      <span class="theme-label">chalkboard</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="hello">hi there, I'm</p>
+      <h1 class="name"><span class="highlight">Shukrullo Hakimjanov</span></h1>
+
+      <div class="doodle-me" aria-hidden="true">
+        <span class="doodle-text">that's me!</span>
+        <svg viewBox="0 0 120 90" class="curly-arrow">
+          <path d="M110 10 C 80 5, 70 40, 90 45 C 105 48, 100 25, 80 30 C 50 38, 40 70, 12 78"
+                fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M24 70 L12 78 L26 84" fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <p class="tagline">
+        First-year IT student at <strong>Inha University in Tashkent</strong>
+        &amp; Java backend developer.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag">☕ Java</span>
+        <span class="tag">🌱 Spring Boot</span>
+        <span class="tag">🗄️ databases</span>
+        <span class="tag">📐 calculus survivor (in progress)</span>
+      </div>
+
+      <svg class="doodle star" viewBox="0 0 50 50" aria-hidden="true">
+        <path d="M25 4 L30 19 L46 19 L33 29 L38 45 L25 35 L12 45 L17 29 L4 19 L20 19 Z"
+              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <svg class="doodle squiggle" viewBox="0 0 120 20" aria-hidden="true">
+        <path d="M2 10 Q 12 0, 22 10 T 42 10 T 62 10 T 82 10 T 102 10 T 118 10"
+              fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2 class="section-title">About me <span class="scribble-underline"></span></h2>
+      <div class="grid two">
+        <article class="card tilt-left">
+          <h3>📚 Studying</h3>
+          <p>
+            I'm in my first year of IT at Inha University in Tashkent. Right now I'm
+            building my foundations: maths, physics, how computers really work, and
+            writing clearly in English.
+          </p>
+          <p>My goal: get really strong at the fundamentals, not just the frameworks.</p>
+        </article>
+        <article class="card tilt-right">
+          <h3>💻 Working</h3>
+          <p>
+            Alongside my studies I work as a Java backend developer. I build backend
+            systems with <mark>Spring Boot</mark> and databases: REST APIs, data models,
+            and the logic that runs behind the screen.
+          </p>
+          <p>Every day I learn something new from real code.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses" class="section">
+      <h2 class="section-title">My courses <span class="scribble-underline"></span></h2>
+      <ul class="grid four course-list">
+        <li class="card course tilt-right">
+          <span class="course-icon" aria-hidden="true">🖥️</span>
+          <h3>Introduction to IT</h3>
+          <p>How computers, networks and data fit together.</p>
+        </li>
+        <li class="card course tilt-left">
+          <span class="course-icon" aria-hidden="true">∫</span>
+          <h3>Calculus</h3>
+          <p>Limits, derivatives, integrals: the language of change.</p>
+        </li>
+        <li class="card course tilt-right">
+          <span class="course-icon" aria-hidden="true">🍎</span>
+          <h3>Physics</h3>
+          <p>Motion, forces and energy, step by step.</p>
+        </li>
+        <li class="card course tilt-left">
+          <span class="course-icon" aria-hidden="true">✍️</span>
+          <h3>English</h3>
+          <p>Academic writing and speaking with confidence.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2 class="section-title">Projects <span class="scribble-underline"></span></h2>
+      <article class="card project">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="project-head">
+          <span class="project-icon" aria-hidden="true">🔍</span>
+          <div>
+            <p class="project-kicker">Lab 8a</p>
+            <h3>Network Detective — my notes</h3>
+          </div>
+        </div>
+        <p>
+          In this lab I played detective with my own network: capturing real traffic in Wireshark
+          to investigate how my computer finds other machines and how data travels
+          between them. These are my notes and screenshots from the investigation.
+        </p>
+        <div class="hero-tags">
+          <span class="tag small">networking</span>
+          <span class="tag small">Wireshark</span>
+          <span class="tag small">DNS</span>
+          <span class="tag small">routing</span>
+        </div>
+        <button class="sketch-btn" type="button" id="notesToggle" aria-expanded="false" aria-controls="notesBody">
+          peek at the notes ↓
+        </button>
+        <div class="notes" id="notesBody" hidden>
+          <p class="notes-line">📝 Clue 1 · Addresses: what is my machine's address on the network?</p>
+          <p class="notes-line">📝 Clue 2 · Layers: how a packet is wrapped layer by layer</p>
+          <p class="notes-line">📝 Clue 3 · Routes: which path my traffic takes</p>
+          <p class="notes-line">📝 Clue 4 · DNS: how a name turns into an address</p>
+          <p class="notes-line">📝 Clue 5 · Security: what's visible on the wire</p>
+          <p class="notes-small">(evidence: screenshots + a Wireshark capture · full write-up coming soon ✏️)</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2 class="section-title">Contact <span class="scribble-underline"></span></h2>
+      <div class="card contact">
+        <p class="contact-intro">Want to say hi? Drop me a line ✉️</p>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">email</span>
+            <a href="mailto:hakimjanovshukrullo0@gmail.com">hakimjanovshukrullo0@gmail.com</a>
+            <button class="copy-btn" type="button" data-copy="hakimjanovshukrullo0@gmail.com">copy</button>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/shukrulloHakimjanov" target="_blank" rel="noopener">github.com/shukrulloHakimjanov</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>drawn with ♥ (and HTML) in Tashkent · <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
