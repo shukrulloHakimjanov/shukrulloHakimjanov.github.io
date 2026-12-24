@@ -1,198 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shukrullo Hakimjanov — sketchbook</title>
-  <meta name="description" content="Personal homepage of Shukrullo Hakimjanov, IT student at Inha University in Tashkent and Java backend developer.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>
-    /* Apply saved theme before paint to avoid a flash */
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
-      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    })();
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shukrullo Khakimjanov, Java Backend Developer</title>
+<meta name="description" content="Shukrullo Khakimjanov is a Java Backend Developer in Tashkent. Java, Spring Boot, PostgreSQL, MongoDB, Kafka and Keycloak.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2310232a' d='M0 0h16v16A16 16 0 0 1 0 0'/%3E%3Cpath fill='%23ffb547' d='M16 0a16 16 0 0 1 16 16H16z'/%3E%3Cpath fill='%230f766e' d='M0 32a16 16 0 0 1 16-16v16z'/%3E%3Cpath fill='%23ee6c5c' d='M16 16h16a16 16 0 0 1-16 16z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#10232a;--teal:#0f766e;--amber:#ffb547;--coral:#ee6c5c;--white:#fff;
+  --split:44vw;--bar:92px;
+  --head:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--body:"Sofia Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:18px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.bl:focus-visible,.bl :focus-visible,.bar :focus-visible,dialog :focus-visible{outline-color:currentColor;outline-offset:-6px}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:800 30px/1 var(--head)}
+.logo svg{width:38px;height:38px}
+h1,h2{font-family:var(--head);font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;text-wrap:balance}
+h1,h2{font-size:clamp(52px,17vw,84px)}
+.l p{font-size:20px;max-width:34ch;margin-top:16px;text-wrap:pretty}
+.l .role{font-weight:700;margin-top:18px}
+.l .role+p{margin-top:2px}
+
+/* solid blocks that carry the information */
+.bl{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px;background:var(--b,#fff);color:var(--ink);text-decoration:none}
+.k{--b:var(--ink)}.t{--b:var(--teal)}.am{--b:var(--amber)}.co{--b:var(--coral)}
+.bl.k,.bl.t{color:#fff}
+.bl h3{font:800 32px/1 var(--head);letter-spacing:.005em}
+.bl ul{display:grid;gap:11px}
+.bl li{padding-left:22px;position:relative}
+.bl li::before{content:"";position:absolute;left:0;top:.42em;width:11px;height:11px;border-radius:0 11px 0 0;background:currentColor}
+.n{font:800 clamp(56px,16vw,72px)/.82 var(--head);letter-spacing:-.01em}
+.big{font:800 clamp(23px,7.2vw,34px)/1.05 var(--head)}
+a.bl{transition:background .25s,color .25s}
+a.bl:hover{background:#fff;color:var(--ink)}
+a.bl.w:hover{background:var(--amber)}
+.bl p a{font-weight:700}
+
+/* tiles */
+.tile{overflow:hidden;transition:background-color .7s var(--dl,0s)}
+.tile i{display:block;width:100%;height:100%;transition:background-color .7s var(--dl,0s),border-radius .8s cubic-bezier(.6,0,.2,1) var(--dl,0s)}
+
+/* contact bar and menu */
+.bar{background:#000;color:#fff;display:flex;align-items:center;gap:8px;padding:20px}
+.bar a,.bar button{width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer;border-radius:50%}
+.bar a:hover,.bar button:hover{color:var(--amber)}
+.bar button:disabled{opacity:.35;cursor:default;color:#fff}
+.bar svg{width:23px;height:23px}
+.steps{display:none}
+.menu-b{position:fixed;z-index:30;top:16px;right:16px;width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.menu-b:hover{background:#000;color:var(--amber)}
+dialog{border:0;margin:0 0 0 auto;width:min(480px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--ink);color:#fff;padding:24px clamp(24px,4vw,48px);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog[open]{animation:slide .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(100%)}}
+dialog button{display:block;margin-left:auto;background:none;border:2px solid #fff;color:#fff;font:700 17px/1 var(--body);padding:13px 18px;cursor:pointer}
+dialog button:hover{background:#fff;color:var(--ink)}
+dialog li a{display:block;padding:9px 0;font:800 clamp(34px,5.4vh,48px)/1 var(--head);text-transform:uppercase;text-decoration:none}
+dialog li a:hover,dialog li a[aria-current]{color:var(--amber)}
+
+/* phone, tablet and very short windows: one scene after another */
+.top{padding:22px 20px}
+.mosaic{display:none}
+.strip{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .tile{aspect-ratio:1}
+.l{padding:34px 20px 30px}
+.r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.r .bl{grid-column:span 2}
+.r .bl.h{grid-column:span 1;padding:22px 20px}
+.bl.w{box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* computer: the screen stays, scenes change */
+@media(min-width:960px) and (min-height:600px){
+  .js{scroll-snap-type:y mandatory}
+  .js .scene{height:100vh;scroll-snap-align:start;scroll-snap-stop:always}
+  .js .strip{display:none}
+  .js .top{position:fixed;z-index:5;left:0;top:0;padding:clamp(28px,6vh,60px) clamp(36px,5vw,96px)}
+  .js .l{position:fixed;left:0;top:0;width:var(--split);height:calc(100vh - var(--bar));padding:80px clamp(24px,3vw,56px) 0 clamp(36px,5vw,96px);display:flex;flex-direction:column;justify-content:center;visibility:hidden}
+  .js .mosaic,.js .r{position:fixed;right:0;top:0;left:var(--split);height:100vh;display:grid;grid-template:repeat(4,25vh)/repeat(4,minmax(0,1fr));gap:0}
+  .js .r{visibility:hidden;pointer-events:none}
+  .js .r .bl{grid-area:var(--a);pointer-events:auto;padding:clamp(14px,2.6vh,34px) clamp(18px,1.9vw,40px);font-size:clamp(15.5px,min(1.35vw,2.45vh),24px);line-height:1.36;gap:clamp(6px,1.1vh,14px)}
+  .js .bl.w{box-shadow:none}
+  .js .bl h3{font-size:clamp(25px,min(2.5vw,4.5vh),46px)}
+  .js .bl ul{gap:clamp(7px,1.6vh,20px);font-size:clamp(15.5px,min(1.56vw,2.85vh),29px)}
+  .js .bl .mail{font-size:clamp(34px,min(4.2vw,8vh),84px)}
+  .js .n{font-size:clamp(52px,min(5.6vw,11vh),112px)}
+  .js .big{font-size:clamp(24px,min(2.4vw,4.6vh),46px)}
+  .js h1,.js h2{font-size:clamp(56px,min(6.6vw,14vh),140px)}
+  .js .l p{font-size:clamp(18px,1.55vw,28px)}
+  .js .bar{position:fixed;left:0;bottom:0;width:var(--split);height:var(--bar);padding:0 clamp(24px,3vw,56px) 0 calc(clamp(36px,5vw,96px) - 12px);z-index:5}
+  .js .steps{display:flex;align-items:center;gap:4px;margin-left:auto;font-weight:700}
+  .menu-b{top:22px;right:22px}
+  .js .on .l,.js .on .r{visibility:visible}
+  .js .on .l>*{animation:up .7s cubic-bezier(.16,.8,.2,1) calc(var(--i,0)*80ms + .1s) both}
+  .js .on .bl{animation:open .75s cubic-bezier(.6,0,.2,1) calc(var(--i,0)*90ms + .15s) both}
+  @keyframes up{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+  @keyframes open{from{clip-path:circle(0 at 0 100%)}to{clip-path:circle(150% at 0 100%)}}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-  <!-- SVG filter that makes edges look hand-drawn -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="wobble">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
-    </filter>
-  </svg>
+<header class="top"><a class="logo" href="#start" aria-label="Shukrullo Khakimjanov, start"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#10232a" d="M0 0h16v16A16 16 0 0 1 0 0"/><path fill="#ffb547" d="M16 0a16 16 0 0 1 16 16H16z"/><path fill="#0f766e" d="M0 32a16 16 0 0 1 16-16v16z"/><path fill="#ee6c5c" d="M16 16h16a16 16 0 0 1-16 16z"/></svg>SK</a></header>
+<button class="menu-b" type="button" id="open" aria-label="Open menu"><svg width="26" height="20" viewBox="0 0 26 20" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M0 2h26M0 10h26M0 18h26"/></svg></button>
+<dialog id="menu" aria-label="Menu"><button type="button" id="close">Close</button><ul id="list"></ul></dialog>
+<div class="mosaic" id="mosaic" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="logo" href="#top">Shukrullo<span>.</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#courses">Courses</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
-      <span class="theme-icon" aria-hidden="true">☾</span>
-      <span class="theme-label">chalkboard</span>
-    </button>
-  </header>
+<main>
+<section class="scene" id="start" data-t="Start">
+ <div class="l"><h1>Shukrullo Khakim&shy;janov</h1><p class="role">Java Backend Developer in Tashkent</p><p>I build backend services with Java and Spring Boot.</p></div>
+ <div class="r"><a class="bl w" href="#autoguide" style="--a:3/2/4/4"><span class="big">Now at AutoGuide</span><span>Car sales, leasing and auto loans</span></a></div>
+</section>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <p class="hello">hi there, I'm</p>
-      <h1 class="name"><span class="highlight">Shukrullo Hakimjanov</span></h1>
+<section class="scene" id="autoguide" data-t="AutoGuide">
+ <div class="l"><h2>AutoGuide</h2><p class="role">Java Backend Developer</p><p>April 2026 to now</p><p>A platform for car sales, leasing and auto loans, used by several organizations.</p></div>
+ <div class="r">
+  <div class="bl k" style="--a:1/1/4/4"><ul>
+   <li>Built the backend for a digital auto loan process with a partner bank, from identity checks and scoring to signing.</li>
+   <li>Added retries for stalled checks, and real-time status updates over WebSocket.</li>
+   <li>Integrated the UzAuto manufacturer system, MyID and government services.</li>
+   <li>Built the API for the public website, <a href="https://yd.uz/ru">yd.uz</a>.</li>
+   <li>Moved the backend from Java 21 and Spring Boot 3.4 to Java 25 and Spring Boot 4.</li>
+  </ul></div>
+  <div class="bl am h" style="--a:4/1/5/3"><span class="n">12–15 s</span><span>delay removed from the leasing search</span></div>
+  <div class="bl w h" style="--a:4/3/5/5"><span class="big">President Tech Award 2026</span><span>My team's project was among the winners.</span></div>
+ </div>
+</section>
 
-      <div class="doodle-me" aria-hidden="true">
-        <span class="doodle-text">that's me!</span>
-        <svg viewBox="0 0 120 90" class="curly-arrow">
-          <path d="M110 10 C 80 5, 70 40, 90 45 C 105 48, 100 25, 80 30 C 50 38, 40 70, 12 78"
-                fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-          <path d="M24 70 L12 78 L26 84" fill="none" stroke="currentColor" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
+<section class="scene" id="uzum" data-t="Uzum">
+ <div class="l"><h2>Uzum Techno&shy;logies</h2><p class="role">Java Backend Intern</p><p>September 2025 to March 2026</p></div>
+ <div class="r"><div class="bl t" style="--a:2/2/5/5"><ul>
+  <li>Completed a backend engineering program covering Spring Boot, PostgreSQL, Docker, Kafka and Redis.</li>
+  <li>Connected booking and notification services through Kafka, so each new booking triggers a notification.</li>
+  <li>Built several training backend projects with unit and integration tests in JUnit 5 and Mockito.</li>
+  <li>Used Git and basic CI/CD in a team.</li>
+ </ul></div></div>
+</section>
 
-      <p class="tagline">
-        First-year IT student at <strong>Inha University in Tashkent</strong>
-        &amp; Java backend developer.
-      </p>
+<section class="scene" id="adtech" data-t="ADTech">
+ <div class="l"><h2>ADTech</h2><p class="role">Java Developer, freelance</p><p>July 2024 to October 2025</p><p>Startup products including Sofilm, SickHouses and TripLab.</p></div>
+ <div class="r"><div class="bl am" style="--a:1/1/4/4"><ul>
+  <li>Built the backend of a mentorship and learning platform with group and individual lessons, and chat for mentors and students.</li>
+  <li>Built mentor scheduling that prevents time conflicts, and a referral system for inviting students.</li>
+  <li>Integrated ChatGPT-based AI agents and built a knowledge base with file upload, embeddings and vector similarity search.</li>
+  <li>Added login with JWT, one-time passwords and email verification.</li>
+ </ul></div></div>
+</section>
 
-      <div class="hero-tags">
-        <span class="tag">☕ Java</span>
-        <span class="tag">🌱 Spring Boot</span>
-        <span class="tag">🗄️ databases</span>
-        <span class="tag">📐 calculus survivor (in progress)</span>
-      </div>
+<section class="scene" id="sitelabs" data-t="SiteLabs">
+ <div class="l"><h2>SiteLabs</h2><p class="role">Java Developer, intern until March 2024</p><p>October 2023 to June 2024</p></div>
+ <div class="r"><div class="bl co" style="--a:2/1/5/4"><ul>
+  <li>After the internship, worked as the only backend developer on Uzbcars.</li>
+  <li>Designed database schemas for car brands and models.</li>
+  <li>Built APIs secured with JWT and one-time passwords.</li>
+  <li>Integrated MinIO for image and video storage, Telegram notifications and Excel reports.</li>
+ </ul></div></div>
+</section>
 
-      <svg class="doodle star" viewBox="0 0 50 50" aria-hidden="true">
-        <path d="M25 4 L30 19 L46 19 L33 29 L38 45 L25 35 L12 45 L17 29 L4 19 L20 19 Z"
-              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      </svg>
-      <svg class="doodle squiggle" viewBox="0 0 120 20" aria-hidden="true">
-        <path d="M2 10 Q 12 0, 22 10 T 42 10 T 62 10 T 82 10 T 102 10 T 118 10"
-              fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </section>
+<section class="scene" id="projects" data-t="Projects">
+ <div class="l"><h2>Two services, one event</h2><p>My hotel booking project. The two services don't call each other; they talk through Kafka.</p></div>
+ <div class="r">
+  <a class="bl k" href="https://github.com/shukrulloHakimjanov/booking" style="--a:1/1/3/4"><h3>booking</h3><span>API for hotels, rooms, reviews, bookings and payments. Sends an event to Kafka.</span><span>Java, Spring Boot, PostgreSQL, JWT, MinIO</span><b>See the code on GitHub</b></a>
+  <a class="bl am" href="https://github.com/shukrulloHakimjanov/notification_booking" style="--a:3/2/5/5"><h3>notification_booking</h3><span>Receives booking and one-time password events from Kafka and emails the guest.</span><span>Java, Spring Boot, PostgreSQL, Thymeleaf</span><b>See the code on GitHub</b></a>
+ </div>
+</section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <h2 class="section-title">About me <span class="scribble-underline"></span></h2>
-      <div class="grid two">
-        <article class="card tilt-left">
-          <h3>📚 Studying</h3>
-          <p>
-            I'm in my first year of IT at Inha University in Tashkent. Right now I'm
-            building my foundations: maths, physics, how computers really work, and
-            writing clearly in English.
-          </p>
-          <p>My goal: get really strong at the fundamentals, not just the frameworks.</p>
-        </article>
-        <article class="card tilt-right">
-          <h3>💻 Working</h3>
-          <p>
-            Alongside my studies I work as a Java backend developer. I build backend
-            systems with <mark>Spring Boot</mark> and databases: REST APIs, data models,
-            and the logic that runs behind the screen.
-          </p>
-          <p>Every day I learn something new from real code.</p>
-        </article>
-      </div>
-    </section>
+<section class="scene" id="skills" data-t="Skills">
+ <div class="l"><h2>What I work with</h2><p>The tools I have used in my jobs and projects.</p></div>
+ <div class="r">
+  <div class="bl t" style="--a:1/1/2/4"><h3>Backend</h3><span>Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate, REST API, WebSocket</span></div>
+  <div class="bl w" style="--a:2/2/3/5"><h3>Data and messaging</h3><span>PostgreSQL, MongoDB, Redis, Kafka, Liquibase, SQL</span></div>
+  <div class="bl co" style="--a:3/1/4/3"><h3>Security</h3><span>Keycloak, OAuth2, JWT</span></div>
+  <div class="bl k" style="--a:4/2/5/5"><h3>Testing and tools</h3><span>JUnit 5, Mockito, WireMock, Docker, Git, GitLab, Gradle, Maven, Swagger, Postman</span></div>
+ </div>
+</section>
 
-    <!-- COURSES -->
-    <section id="courses" class="section">
-      <h2 class="section-title">My courses <span class="scribble-underline"></span></h2>
-      <ul class="grid four course-list">
-        <li class="card course tilt-right">
-          <span class="course-icon" aria-hidden="true">🖥️</span>
-          <h3>Introduction to IT</h3>
-          <p>How computers, networks and data fit together.</p>
-        </li>
-        <li class="card course tilt-left">
-          <span class="course-icon" aria-hidden="true">∫</span>
-          <h3>Calculus</h3>
-          <p>Limits, derivatives, integrals: the language of change.</p>
-        </li>
-        <li class="card course tilt-right">
-          <span class="course-icon" aria-hidden="true">🍎</span>
-          <h3>Physics</h3>
-          <p>Motion, forces and energy, step by step.</p>
-        </li>
-        <li class="card course tilt-left">
-          <span class="course-icon" aria-hidden="true">✍️</span>
-          <h3>English</h3>
-          <p>Academic writing and speaking with confidence.</p>
-        </li>
-      </ul>
-    </section>
+<section class="scene" id="study" data-t="Study">
+ <div class="l"><h2>Inha University</h2><p class="role">Computer Science, Tashkent</p><p>Graduating in 2030</p></div>
+ <div class="r">
+  <div class="bl k h" style="--a:1/1/2/2"><span class="n">3.8</span><span>GPA</span></div>
+  <div class="bl am h" style="--a:2/2/3/3"><span class="n">1200</span><span>SAT</span></div>
+  <div class="bl co" style="--a:1/3/2/4"><span class="n">6.0</span><span>IELTS</span></div>
+  <div class="bl w" style="--a:3/1/4/4"><h3>Languages</h3><span>Uzbek (native), Russian (fluent), English (IELTS 6.0)</span></div>
+  <div class="bl k" style="--a:4/2/5/5"><h3>Vocational School No. 1</h3><span>Computer and Design, Information Technology, 2026</span></div>
+ </div>
+</section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <h2 class="section-title">Projects <span class="scribble-underline"></span></h2>
-      <article class="card project">
-        <div class="tape" aria-hidden="true"></div>
-        <div class="project-head">
-          <span class="project-icon" aria-hidden="true">🔍</span>
-          <div>
-            <p class="project-kicker">Lab 8a</p>
-            <h3>Network Detective — my notes</h3>
-          </div>
-        </div>
-        <p>
-          In this lab I played detective with my own network: capturing real traffic in Wireshark
-          to investigate how my computer finds other machines and how data travels
-          between them. These are my notes and screenshots from the investigation.
-        </p>
-        <div class="hero-tags">
-          <span class="tag small">networking</span>
-          <span class="tag small">Wireshark</span>
-          <span class="tag small">DNS</span>
-          <span class="tag small">routing</span>
-        </div>
-        <button class="sketch-btn" type="button" id="notesToggle" aria-expanded="false" aria-controls="notesBody">
-          peek at the notes ↓
-        </button>
-        <div class="notes" id="notesBody" hidden>
-          <p class="notes-line">📝 Clue 1 · Addresses: what is my machine's address on the network?</p>
-          <p class="notes-line">📝 Clue 2 · Layers: how a packet is wrapped layer by layer</p>
-          <p class="notes-line">📝 Clue 3 · Routes: which path my traffic takes</p>
-          <p class="notes-line">📝 Clue 4 · DNS: how a name turns into an address</p>
-          <p class="notes-line">📝 Clue 5 · Security: what's visible on the wire</p>
-          <p class="notes-small">(evidence: screenshots + a Wireshark capture · full write-up coming soon ✏️)</p>
-        </div>
-      </article>
-    </section>
+<section class="scene" id="contact" data-t="Contact">
+ <div class="l"><h2>Write to me</h2><p>I'm open to Java backend offers. Tell me about the role.</p></div>
+ <div class="r">
+  <a class="bl am" href="mailto:hakimjanovshukrullo0@gmail.com" style="--a:2/1/3/5"><span>Email</span><span class="big mail">hakimjanovshukrullo0@gmail.com</span></a>
+  <a class="bl t" href="https://www.linkedin.com/in/shukrullo-khakimjanov-2a1b93303/" style="--a:3/1/4/3"><span class="big">LinkedIn</span></a>
+  <a class="bl k" href="https://github.com/shukrulloHakimjanov" style="--a:3/3/4/5"><span class="big">GitHub</span></a>
+  <a class="bl co" href="https://t.me/shukrulloHakimjanov" style="--a:4/2/5/4"><span class="big">Telegram</span></a>
+ </div>
+</section>
+</main>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section">
-      <h2 class="section-title">Contact <span class="scribble-underline"></span></h2>
-      <div class="card contact">
-        <p class="contact-intro">Want to say hi? Drop me a line ✉️</p>
-        <ul class="contact-list">
-          <li>
-            <span class="contact-label">email</span>
-            <a href="mailto:hakimjanovshukrullo0@gmail.com">hakimjanovshukrullo0@gmail.com</a>
-            <button class="copy-btn" type="button" data-copy="hakimjanovshukrullo0@gmail.com">copy</button>
-          </li>
-          <li>
-            <span class="contact-label">GitHub</span>
-            <a href="https://github.com/shukrulloHakimjanov" target="_blank" rel="noopener">github.com/shukrulloHakimjanov</a>
-          </li>
-        </ul>
-      </div>
-    </section>
-  </main>
+<footer class="bar">
+ <a href="https://www.linkedin.com/in/shukrullo-khakimjanov-2a1b93303/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8h4.5v14H2zM4.2 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5M9 8h4.3v2c.8-1.400 2.300-2.300 4.400-2.300 4 0 5.300 2.500 5.300 6.300v8h-4.500v-7.300c0-1.900-.5-3.100-2.200-3.100-1.900 0-2.800 1.300-2.800 3.300V22H9z"/></svg></a>
+ <a href="mailto:hakimjanovshukrullo0@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 6.200V19a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6.200l-11 8zM2.200 3.500 12 11l9.800-7.500z"/></svg></a>
+ <a href="https://github.com/shukrulloHakimjanov" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></a>
+ <div class="steps"><button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" aria-hidden="true"><path d="m4 15 8-8 8 8"/></svg></button><button type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg></button></div>
+</footer>
 
-  <footer class="footer">
-    <p>drawn with ♥ (and HTML) in Tashkent · <span id="year"></span></p>
-  </footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const scenes = [...document.querySelectorAll('.scene')];
 
-  <script src="script.js"></script>
+  // Every tile is a coloured square with one shape in it. Only corner radius and colour change,
+  // so the shapes melt from one pattern into the next.
+  const C = ['var(--ink)', 'var(--teal)', 'var(--amber)', 'var(--coral)', 'var(--white)'];
+  const S = ['100% 0 0 0', '0 100% 0 0', '0 0 100% 0', '0 0 0 100%',
+    '50% 50% 0 0/50% 50% 0 0', '0 0 50% 50%/0 0 50% 50%', '0 50% 50% 0/0 50% 50% 0', '50% 0 0 50%/50% 0 0 50%'];
+  const pattern = (seed, n) => {
+    let s = seed * 7919 + 13;
+    const rnd = k => (s = s * 16807 % 2147483647) % k;
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const left = i % 4 ? out[i - 1] : null, up = out[i - 4];
+      let bg, fg, sh, guard = 0;
+      do { bg = rnd(5); } while (((left && left[0] === bg) || (up && up[0] === bg)) && ++guard < 30);
+      do { fg = rnd(5); } while ((fg === bg || (left && left[1] === fg)) && ++guard < 60);
+      do { sh = rnd(8); } while (up && up[2] === sh);
+      out.push([bg, fg, sh]);
+    }
+    return out;
+  };
+  const paint = (tiles, p) => tiles.forEach((t, i) => {
+    t.style.backgroundColor = C[p[i][0]];
+    t.firstChild.style.backgroundColor = C[p[i][1]];
+    t.firstChild.style.borderRadius = S[p[i][2]];
+  });
+  const make = (box, n) => {
+    for (let i = 0; i < n; i++) {
+      const t = document.createElement('div');
+      t.className = 'tile'; t.append(document.createElement('i'));
+      t.style.setProperty('--dl', ((i % 4 + (i >> 2)) * 35) + 'ms');
+      box.append(t);
+    }
+    return [...box.children];
+  };
+  const SEEDS = [11, 4, 23, 8, 31, 17, 5, 29, 14];
+  const tiles = make($('mosaic'), 16);
+  scenes.forEach((sc, i) => {
+    const strip = document.createElement('div');
+    strip.className = 'strip'; strip.setAttribute('aria-hidden', 'true');
+    paint(make(strip, i ? 4 : 12), pattern(SEEDS[i], 16));
+    sc.prepend(strip);
+    sc.querySelectorAll('.l>*,.r>*').forEach(e => e.style.setProperty('--i', [...e.parentNode.children].indexOf(e)));
+    $('list').insertAdjacentHTML('beforeend', `<li><a href="#${sc.id}">${sc.dataset.t}</a></li>`);
+  });
+  const items = [...$('list').querySelectorAll('a')];
+
+  let cur = -1, busy = false;
+  const update = () => {
+    busy = false;
+    let n = 0;
+    scenes.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .5) n = i; });
+    if (n === cur) return;
+    cur = n;
+    scenes.forEach((s, i) => s.classList.toggle('on', i === n));
+    items.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    paint(tiles, pattern(SEEDS[n], 16));
+    $('prev').disabled = n === 0; $('next').disabled = n === scenes.length - 1;
+  };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
+  $('prev').onclick = () => scenes[cur - 1]?.scrollIntoView();
+  $('next').onclick = () => scenes[cur + 1]?.scrollIntoView();
+
+  const menu = $('menu');
+  $('open').onclick = () => menu.showModal();
+  $('close').onclick = () => menu.close();
+  menu.onclick = e => { if (e.target === menu || e.target.closest('a')) menu.close(); };
+})();
+</script>
 </body>
 </html>
