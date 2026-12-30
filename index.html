@@ -68,7 +68,12 @@ dialog li a{display:block;padding:9px 0;font:800 clamp(34px,5.4vh,48px)/1 var(--
 dialog li a:hover,dialog li a[aria-current]{color:var(--amber)}
 
 /* phone, tablet and very short windows: one scene after another */
-.top{padding:22px 20px}
+.top{padding:22px 86px 22px 20px;display:flex;align-items:center;justify-content:space-between}
+.lang{display:none}
+.js .lang{display:flex}
+.lang button{min-width:42px;height:42px;border:0;background:none;color:var(--ink);font:700 17px/1 var(--body);cursor:pointer}
+.lang button:hover{color:var(--teal)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff;border-radius:0 14px 0 0}
 .mosaic{display:none}
 .strip{display:grid;grid-template-columns:repeat(4,1fr)}
 .strip .tile{aspect-ratio:1}
@@ -83,7 +88,7 @@ dialog li a:hover,dialog li a[aria-current]{color:var(--amber)}
   .js{scroll-snap-type:y mandatory}
   .js .scene{height:100vh;scroll-snap-align:start;scroll-snap-stop:always}
   .js .strip{display:none}
-  .js .top{position:fixed;z-index:5;left:0;top:0;padding:clamp(28px,6vh,60px) clamp(36px,5vw,96px)}
+  .js .top{position:fixed;z-index:5;left:0;top:0;width:var(--split);padding:clamp(24px,5vh,60px) clamp(24px,3vw,56px) 0 clamp(36px,5vw,96px)}
   .js .l{position:fixed;left:0;top:0;width:var(--split);height:calc(100vh - var(--bar));padding:80px clamp(24px,3vw,56px) 0 clamp(36px,5vw,96px);display:flex;flex-direction:column;justify-content:center;visibility:hidden}
   .js .mosaic,.js .r{position:fixed;right:0;top:0;left:var(--split);height:100vh;display:grid;grid-template:repeat(4,25vh)/repeat(4,minmax(0,1fr));gap:0}
   .js .r{visibility:hidden;pointer-events:none}
@@ -112,93 +117,93 @@ dialog li a:hover,dialog li a[aria-current]{color:var(--amber)}
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="#start" aria-label="Shukrullo Khakimjanov, start"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#10232a" d="M0 0h16v16A16 16 0 0 1 0 0"/><path fill="#ffb547" d="M16 0a16 16 0 0 1 16 16H16z"/><path fill="#0f766e" d="M0 32a16 16 0 0 1 16-16v16z"/><path fill="#ee6c5c" d="M16 16h16a16 16 0 0 1-16 16z"/></svg>SK</a></header>
+<header class="top"><a class="logo" href="#start" aria-label="Shukrullo Khakimjanov, start"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#10232a" d="M0 0h16v16A16 16 0 0 1 0 0"/><path fill="#ffb547" d="M16 0a16 16 0 0 1 16 16H16z"/><path fill="#0f766e" d="M0 32a16 16 0 0 1 16-16v16z"/><path fill="#ee6c5c" d="M16 16h16a16 16 0 0 1-16 16z"/></svg>SK</a><div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-l="ru" lang="ru" title="Русский" aria-pressed="false">RU</button><button type="button" data-l="uz" lang="uz" title="Oʻzbekcha" aria-pressed="false">UZ</button></div></header>
 <button class="menu-b" type="button" id="open" aria-label="Open menu"><svg width="26" height="20" viewBox="0 0 26 20" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M0 2h26M0 10h26M0 18h26"/></svg></button>
-<dialog id="menu" aria-label="Menu"><button type="button" id="close">Close</button><ul id="list"></ul></dialog>
+<dialog id="menu" aria-label="Menu"><button type="button" id="close" data-i="ui.close">Close</button><ul id="list"></ul></dialog>
 <div class="mosaic" id="mosaic" aria-hidden="true"></div>
 
 <main>
 <section class="scene" id="start" data-t="Start">
- <div class="l"><h1>Shukrullo Khakim&shy;janov</h1><p class="role">Java Backend Developer in Tashkent</p><p>I build backend services with Java and Spring Boot.</p></div>
- <div class="r"><a class="bl w" href="#autoguide" style="--a:3/2/4/4"><span class="big">Now at AutoGuide</span><span>Car sales, leasing and auto loans</span></a></div>
+ <div class="l"><h1 data-i="name">Shukrullo Khakim&shy;janov</h1><p class="role" data-i="start.role">Java Backend Developer in Tashkent</p><p data-i="start.bio">I build backend services with Java and Spring Boot.</p></div>
+ <div class="r"><a class="bl w" href="#autoguide" style="--a:3/2/4/4"><span class="big" data-i="start.now">Now at AutoGuide</span><span data-i="start.nowText">Car sales, leasing and auto loans</span></a></div>
 </section>
 
 <section class="scene" id="autoguide" data-t="AutoGuide">
- <div class="l"><h2>AutoGuide</h2><p class="role">Java Backend Developer</p><p>April 2026 to now</p><p>A platform for car sales, leasing and auto loans, used by several organizations.</p></div>
+ <div class="l"><h2>AutoGuide</h2><p class="role" data-i="ag.role">Java Backend Developer</p><p data-i="ag.date">April 2026 to now</p><p data-i="ag.about">A platform for car sales, leasing and auto loans, used by several organizations.</p></div>
  <div class="r">
   <div class="bl k" style="--a:1/1/4/4"><ul>
-   <li>Built the backend for a digital auto loan process with a partner bank, from identity checks and scoring to signing.</li>
-   <li>Added retries for stalled checks, and real-time status updates over WebSocket.</li>
-   <li>Integrated the UzAuto manufacturer system, MyID and government services.</li>
-   <li>Built the API for the public website, <a href="https://yd.uz/ru">yd.uz</a>.</li>
-   <li>Moved the backend from Java 21 and Spring Boot 3.4 to Java 25 and Spring Boot 4.</li>
+   <li data-i="ag.1">Built the backend for a digital auto loan process with a partner bank, from identity checks and scoring to signing.</li>
+   <li data-i="ag.2">Added retries for stalled checks, and real-time status updates over WebSocket.</li>
+   <li data-i="ag.3">Integrated the UzAuto manufacturer system, MyID and government services.</li>
+   <li data-i="ag.4">Built the API for the public website, <a href="https://yd.uz/ru">yd.uz</a>.</li>
+   <li data-i="ag.5">Moved the backend from Java 21 and Spring Boot 3.4 to Java 25 and Spring Boot 4.</li>
   </ul></div>
-  <div class="bl am h" style="--a:4/1/5/3"><span class="n">12–15 s</span><span>delay removed from the leasing search</span></div>
-  <div class="bl w h" style="--a:4/3/5/5"><span class="big">President Tech Award 2026</span><span>My team's project was among the winners.</span></div>
+  <div class="bl am h" style="--a:4/1/5/3"><span class="n" data-i="ag.sec">12–15 s</span><span data-i="ag.secText">delay removed from the leasing search</span></div>
+  <div class="bl w h" style="--a:4/3/5/5"><span class="big">President Tech Award 2026</span><span data-i="ag.award">My team's project was among the winners.</span></div>
  </div>
 </section>
 
 <section class="scene" id="uzum" data-t="Uzum">
- <div class="l"><h2>Uzum Techno&shy;logies</h2><p class="role">Java Backend Intern</p><p>September 2025 to March 2026</p></div>
+ <div class="l"><h2>Uzum Techno&shy;logies</h2><p class="role" data-i="uz.role">Java Backend Intern</p><p data-i="uz.date">September 2025 to March 2026</p></div>
  <div class="r"><div class="bl t" style="--a:2/2/5/5"><ul>
-  <li>Completed a backend engineering program covering Spring Boot, PostgreSQL, Docker, Kafka and Redis.</li>
-  <li>Connected booking and notification services through Kafka, so each new booking triggers a notification.</li>
-  <li>Built several training backend projects with unit and integration tests in JUnit 5 and Mockito.</li>
-  <li>Used Git and basic CI/CD in a team.</li>
+  <li data-i="uz.1">Completed a backend engineering program covering Spring Boot, PostgreSQL, Docker, Kafka and Redis.</li>
+  <li data-i="uz.2">Connected booking and notification services through Kafka, so each new booking triggers a notification.</li>
+  <li data-i="uz.3">Built several training backend projects with unit and integration tests in JUnit 5 and Mockito.</li>
+  <li data-i="uz.4">Used Git and basic CI/CD in a team.</li>
  </ul></div></div>
 </section>
 
 <section class="scene" id="adtech" data-t="ADTech">
- <div class="l"><h2>ADTech</h2><p class="role">Java Developer, freelance</p><p>July 2024 to October 2025</p><p>Startup products including Sofilm, SickHouses and TripLab.</p></div>
+ <div class="l"><h2>ADTech</h2><p class="role" data-i="ad.role">Java Developer, freelance</p><p data-i="ad.date">July 2024 to October 2025</p><p data-i="ad.about">Startup products including Sofilm, SickHouses and TripLab.</p></div>
  <div class="r"><div class="bl am" style="--a:1/1/4/4"><ul>
-  <li>Built the backend of a mentorship and learning platform with group and individual lessons, and chat for mentors and students.</li>
-  <li>Built mentor scheduling that prevents time conflicts, and a referral system for inviting students.</li>
-  <li>Integrated ChatGPT-based AI agents and built a knowledge base with file upload, embeddings and vector similarity search.</li>
-  <li>Added login with JWT, one-time passwords and email verification.</li>
+  <li data-i="ad.1">Built the backend of a mentorship and learning platform with group and individual lessons, and chat for mentors and students.</li>
+  <li data-i="ad.2">Built mentor scheduling that prevents time conflicts, and a referral system for inviting students.</li>
+  <li data-i="ad.3">Integrated ChatGPT-based AI agents and built a knowledge base with file upload, embeddings and vector similarity search.</li>
+  <li data-i="ad.4">Added login with JWT, one-time passwords and email verification.</li>
  </ul></div></div>
 </section>
 
 <section class="scene" id="sitelabs" data-t="SiteLabs">
- <div class="l"><h2>SiteLabs</h2><p class="role">Java Developer, intern until March 2024</p><p>October 2023 to June 2024</p></div>
+ <div class="l"><h2>SiteLabs</h2><p class="role" data-i="sl.role">Java Developer, intern until March 2024</p><p data-i="sl.date">October 2023 to June 2024</p></div>
  <div class="r"><div class="bl co" style="--a:2/1/5/4"><ul>
-  <li>After the internship, worked as the only backend developer on Uzbcars.</li>
-  <li>Designed database schemas for car brands and models.</li>
-  <li>Built APIs secured with JWT and one-time passwords.</li>
-  <li>Integrated MinIO for image and video storage, Telegram notifications and Excel reports.</li>
+  <li data-i="sl.1">After the internship, worked as the only backend developer on Uzbcars.</li>
+  <li data-i="sl.2">Designed database schemas for car brands and models.</li>
+  <li data-i="sl.3">Built APIs secured with JWT and one-time passwords.</li>
+  <li data-i="sl.4">Integrated MinIO for image and video storage, Telegram notifications and Excel reports.</li>
  </ul></div></div>
 </section>
 
 <section class="scene" id="projects" data-t="Projects">
- <div class="l"><h2>Two services, one event</h2><p>My hotel booking project. The two services don't call each other; they talk through Kafka.</p></div>
+ <div class="l"><h2 data-i="pr.title">Two services, one event</h2><p data-i="pr.about">My hotel booking project. The two services don't call each other; they talk through Kafka.</p></div>
  <div class="r">
-  <a class="bl k" href="https://github.com/shukrulloHakimjanov/booking" style="--a:1/1/3/4"><h3>booking</h3><span>API for hotels, rooms, reviews, bookings and payments. Sends an event to Kafka.</span><span>Java, Spring Boot, PostgreSQL, JWT, MinIO</span><b>See the code on GitHub</b></a>
-  <a class="bl am" href="https://github.com/shukrulloHakimjanov/notification_booking" style="--a:3/2/5/5"><h3>notification_booking</h3><span>Receives booking and one-time password events from Kafka and emails the guest.</span><span>Java, Spring Boot, PostgreSQL, Thymeleaf</span><b>See the code on GitHub</b></a>
+  <a class="bl k" href="https://github.com/shukrulloHakimjanov/booking" style="--a:1/1/3/4"><h3>booking</h3><span data-i="pr.1">API for hotels, rooms, reviews, bookings and payments. Sends an event to Kafka.</span><span>Java, Spring Boot, PostgreSQL, JWT, MinIO</span><b data-i="pr.code">See the code on GitHub</b></a>
+  <a class="bl am" href="https://github.com/shukrulloHakimjanov/notification_booking" style="--a:3/2/5/5"><h3>notification_booking</h3><span data-i="pr.2">Receives booking and one-time password events from Kafka and emails the guest.</span><span>Java, Spring Boot, PostgreSQL, Thymeleaf</span><b data-i="pr.code">See the code on GitHub</b></a>
  </div>
 </section>
 
 <section class="scene" id="skills" data-t="Skills">
- <div class="l"><h2>What I work with</h2><p>The tools I have used in my jobs and projects.</p></div>
+ <div class="l"><h2 data-i="sk.title">What I work with</h2><p data-i="sk.about">The tools I have used in my jobs and projects.</p></div>
  <div class="r">
   <div class="bl t" style="--a:1/1/2/4"><h3>Backend</h3><span>Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate, REST API, WebSocket</span></div>
-  <div class="bl w" style="--a:2/2/3/5"><h3>Data and messaging</h3><span>PostgreSQL, MongoDB, Redis, Kafka, Liquibase, SQL</span></div>
-  <div class="bl co" style="--a:3/1/4/3"><h3>Security</h3><span>Keycloak, OAuth2, JWT</span></div>
-  <div class="bl k" style="--a:4/2/5/5"><h3>Testing and tools</h3><span>JUnit 5, Mockito, WireMock, Docker, Git, GitLab, Gradle, Maven, Swagger, Postman</span></div>
+  <div class="bl w" style="--a:2/2/3/5"><h3 data-i="sk.data">Data and messaging</h3><span>PostgreSQL, MongoDB, Redis, Kafka, Liquibase, SQL</span></div>
+  <div class="bl co" style="--a:3/1/4/3"><h3 data-i="sk.sec">Security</h3><span>Keycloak, OAuth2, JWT</span></div>
+  <div class="bl k" style="--a:4/2/5/5"><h3 data-i="sk.test">Testing and tools</h3><span>JUnit 5, Mockito, WireMock, Docker, Git, GitLab, Gradle, Maven, Swagger, Postman</span></div>
  </div>
 </section>
 
 <section class="scene" id="study" data-t="Study">
- <div class="l"><h2>Inha University</h2><p class="role">Computer Science, Tashkent</p><p>Graduating in 2030</p></div>
+ <div class="l"><h2 data-i="st.title">Inha University</h2><p class="role" data-i="st.role">Computer Science, Tashkent</p><p data-i="st.date">Graduating in 2030</p></div>
  <div class="r">
   <div class="bl k h" style="--a:1/1/2/2"><span class="n">3.8</span><span>GPA</span></div>
   <div class="bl am h" style="--a:2/2/3/3"><span class="n">1200</span><span>SAT</span></div>
   <div class="bl co" style="--a:1/3/2/4"><span class="n">6.0</span><span>IELTS</span></div>
-  <div class="bl w" style="--a:3/1/4/4"><h3>Languages</h3><span>Uzbek (native), Russian (fluent), English (IELTS 6.0)</span></div>
-  <div class="bl k" style="--a:4/2/5/5"><h3>Vocational School No. 1</h3><span>Computer and Design, Information Technology, 2026</span></div>
+  <div class="bl w" style="--a:3/1/4/4"><h3 data-i="st.lang">Languages</h3><span data-i="st.langs">Uzbek (native), Russian (fluent), English (IELTS 6.0)</span></div>
+  <div class="bl k" style="--a:4/2/5/5"><h3 data-i="st.school">Vocational School No. 1</h3><span data-i="st.schoolText">Computer and Design, Information Technology, 2026</span></div>
  </div>
 </section>
 
 <section class="scene" id="contact" data-t="Contact">
- <div class="l"><h2>Write to me</h2><p>I'm open to Java backend offers. Tell me about the role.</p></div>
+ <div class="l"><h2 data-i="co.title">Write to me</h2><p data-i="co.about">I'm open to Java backend offers. Tell me about the role.</p></div>
  <div class="r">
   <a class="bl am" href="mailto:hakimjanovshukrullo0@gmail.com" style="--a:2/1/3/5"><span>Email</span><span class="big mail">hakimjanovshukrullo0@gmail.com</span></a>
   <a class="bl t" href="https://www.linkedin.com/in/shukrullo-khakimjanov-2a1b93303/" style="--a:3/1/4/3"><span class="big">LinkedIn</span></a>
@@ -264,6 +269,162 @@ dialog li a:hover,dialog li a[aria-current]{color:var(--amber)}
     $('list').insertAdjacentHTML('beforeend', `<li><a href="#${sc.id}">${sc.dataset.t}</a></li>`);
   });
   const items = [...$('list').querySelectorAll('a')];
+
+  // Languages. English lives in the HTML (data-i marks each text); Russian and Uzbek live here.
+  const TEXT = {
+    en: {
+      "title": "Shukrullo Khakimjanov, Java Backend Developer",
+      "desc": "Shukrullo Khakimjanov is a Java Backend Developer in Tashkent. Java, Spring Boot, PostgreSQL, MongoDB, Kafka and Keycloak.",
+      "nav": ["Start", "AutoGuide", "Uzum", "ADTech", "SiteLabs", "Projects", "Skills", "Study", "Contact"],
+      "aria": ["Open menu", "Menu", "Previous", "Next", "Language"]
+    },
+    ru: {
+      "title": "Шукрулло Хакимджанов, Java backend-разработчик",
+      "desc": "Шукрулло Хакимджанов – Java backend-разработчик из Ташкента. Java, Spring Boot, PostgreSQL, MongoDB, Kafka и Keycloak.",
+      "nav": ["Начало", "AutoGuide", "Uzum", "ADTech", "SiteLabs", "Проекты", "Навыки", "Учёба", "Контакты"],
+      "aria": ["Открыть меню", "Меню", "Назад", "Вперёд", "Язык"],
+      "name": "Шукрулло Хаким&shy;джанов",
+      "start.role": "Java backend-разработчик, Ташкент",
+      "start.bio": "Разрабатываю backend-сервисы на Java и Spring Boot.",
+      "start.now": "Сейчас в AutoGuide",
+      "start.nowText": "Продажа авто, лизинг и автокредиты",
+      "ag.role": "Java backend-разработчик",
+      "ag.date": "Апрель 2026 – настоящее время",
+      "ag.about": "Платформа для продажи авто, лизинга и автокредитов, которой пользуются несколько организаций.",
+      "ag.1": "Разработал backend цифрового оформления автокредита с банком-партнёром: от проверки личности и скоринга до подписания.",
+      "ag.2": "Добавил повторный запуск зависших проверок и обновление статусов в реальном времени через WebSocket.",
+      "ag.3": "Интегрировал систему автопроизводителя UzAuto, MyID и государственные сервисы.",
+      "ag.4": "Разработал API для публичного сайта <a href=\"https://yd.uz/ru\">yd.uz</a>.",
+      "ag.5": "Перевёл backend с Java 21 и Spring Boot 3.4 на Java 25 и Spring Boot 4.",
+      "ag.sec": "12–15 с",
+      "ag.secText": "задержки убрано из поиска по лизингу",
+      "ag.award": "Проект моей команды вошёл в число победителей.",
+      "uz.role": "Стажёр, Java backend-разработчик",
+      "uz.date": "Сентябрь 2025 – март 2026",
+      "uz.1": "Прошёл программу по backend-разработке: Spring Boot, PostgreSQL, Docker, Kafka и Redis.",
+      "uz.2": "Связал сервисы бронирования и уведомлений через Kafka: каждая новая бронь запускает уведомление.",
+      "uz.3": "Разработал несколько учебных backend-проектов с модульными и интеграционными тестами на JUnit 5 и Mockito.",
+      "uz.4": "Работал в команде с Git и базовым CI/CD.",
+      "ad.role": "Java-разработчик, фриланс",
+      "ad.date": "Июль 2024 – октябрь 2025",
+      "ad.about": "Продукты для стартапов, в том числе Sofilm, SickHouses и TripLab.",
+      "ad.1": "Разработал backend платформы для обучения и менторства: групповые и индивидуальные занятия, чат для менторов и студентов.",
+      "ad.2": "Создал расписание менторов без пересечений по времени и реферальную систему для приглашения студентов.",
+      "ad.3": "Интегрировал ИИ-агентов на базе ChatGPT и создал базу знаний с загрузкой файлов, эмбеддингами и векторным поиском.",
+      "ad.4": "Добавил вход через JWT, одноразовые пароли и подтверждение почты.",
+      "sl.role": "Java-разработчик, до марта 2024 – стажёр",
+      "sl.date": "Октябрь 2023 – июнь 2024",
+      "sl.1": "После стажировки был единственным backend-разработчиком проекта Uzbcars.",
+      "sl.2": "Спроектировал схемы базы данных для марок и моделей автомобилей.",
+      "sl.3": "Разработал API, защищённые JWT и одноразовыми паролями.",
+      "sl.4": "Интегрировал MinIO для хранения фото и видео, уведомления в Telegram и отчёты в Excel.",
+      "pr.title": "Два сервиса, одно событие",
+      "pr.about": "Мой проект бронирования отелей. Сервисы не вызывают друг друга напрямую, а общаются через Kafka.",
+      "pr.1": "API для отелей, номеров, отзывов, бронирований и оплаты. Отправляет событие в Kafka.",
+      "pr.2": "Получает из Kafka события о бронях и одноразовых паролях и отправляет гостю письмо.",
+      "sk.title": "С чем я работаю",
+      "sk.about": "Инструменты, которые я использовал в работе и проектах.",
+      "sk.data": "Данные и обмен сообщениями",
+      "sk.sec": "Безопасность",
+      "sk.test": "Тестирование и инструменты",
+      "st.title": "Inha University",
+      "st.role": "Компьютерные науки, Ташкент",
+      "st.date": "Выпуск в 2030 году",
+      "st.lang": "Языки",
+      "st.langs": "Узбекский (родной), русский (свободно), английский (IELTS 6.0)",
+      "st.school": "Профессиональная школа № 1",
+      "st.schoolText": "Компьютер и дизайн, информационные технологии, 2026",
+      "co.title": "Напишите мне",
+      "co.about": "Открыт к предложениям по Java backend. Расскажите о вакансии.",
+      "pr.code": "Посмотреть код на GitHub",
+      "ui.close": "Закрыть"
+    },
+    uz: {
+      "title": "Shukrullo Hakimjanov, Java backend dasturchi",
+      "desc": "Shukrullo Hakimjanov – Toshkentdagi Java backend dasturchi. Java, Spring Boot, PostgreSQL, MongoDB, Kafka va Keycloak.",
+      "nav": ["Bosh sahifa", "AutoGuide", "Uzum", "ADTech", "SiteLabs", "Loyihalar", "Koʻnikmalar", "Taʼlim", "Aloqa"],
+      "aria": ["Menyuni ochish", "Menyu", "Oldingi", "Keyingi", "Til"],
+      "name": "Shukrullo Hakim&shy;janov",
+      "start.role": "Java backend dasturchi, Toshkent",
+      "start.bio": "Java va Spring Boot yordamida backend servislar yarataman.",
+      "start.now": "Hozir AutoGuide’da",
+      "start.nowText": "Avtomobil savdosi, lizing va avtokreditlar",
+      "ag.role": "Java backend dasturchi",
+      "ag.date": "2026-yil apreldan hozirgacha",
+      "ag.about": "Avtomobil savdosi, lizing va avtokreditlar platformasi. Undan bir nechta tashkilot foydalanadi.",
+      "ag.1": "Hamkor bank bilan raqamli avtokredit jarayonining backend qismini yaratdim: shaxsni tekshirish va skoringdan imzolashgacha.",
+      "ag.2": "Toʻxtab qolgan tekshiruvlarni qayta ishga tushirish va WebSocket orqali holatni real vaqtda yangilashni qoʻshdim.",
+      "ag.3": "UzAuto ishlab chiqaruvchi tizimi, MyID va davlat xizmatlarini integratsiya qildim.",
+      "ag.4": "Ommaviy veb-sayt <a href=\"https://yd.uz/ru\">yd.uz</a> uchun API yaratdim.",
+      "ag.5": "Backendni Java 21 va Spring Boot 3.4 dan Java 25 va Spring Boot 4 ga oʻtkazdim.",
+      "ag.sec": "12–15 s",
+      "ag.secText": "lizing qidiruvidagi kechikish bartaraf etildi",
+      "ag.award": "Jamoamiz loyihasi gʻoliblar qatoridan joy oldi.",
+      "uz.role": "Java backend stajyor",
+      "uz.date": "2025-yil sentabr – 2026-yil mart",
+      "uz.1": "Spring Boot, PostgreSQL, Docker, Kafka va Redis boʻyicha backend dasturlash dasturini tugatdim.",
+      "uz.2": "Bron qilish va bildirishnoma servislarini Kafka orqali bogʻladim: har bir yangi bron bildirishnoma yuboradi.",
+      "uz.3": "JUnit 5 va Mockito’da unit va integratsion testlar bilan bir nechta oʻquv backend loyihalarini yaratdim.",
+      "uz.4": "Jamoada Git va asosiy CI/CD bilan ishladim.",
+      "ad.role": "Java dasturchi, frilans",
+      "ad.date": "2024-yil iyul – 2025-yil oktabr",
+      "ad.about": "Startap mahsulotlari, jumladan Sofilm, SickHouses va TripLab.",
+      "ad.1": "Mentorlik va taʼlim platformasining backend qismini yaratdim: guruhli va yakka darslar, mentorlar va talabalar uchun chat.",
+      "ad.2": "Vaqtlar toʻqnashuvining oldini oladigan mentorlar jadvalini va talabalarni taklif qilish uchun referal tizimini yaratdim.",
+      "ad.3": "ChatGPT asosidagi AI agentlarni integratsiya qildim, fayl yuklash, embedding va vektorli qidiruvga ega bilimlar bazasini yaratdim.",
+      "ad.4": "JWT orqali kirish, bir martalik parollar va emailni tasdiqlashni qoʻshdim.",
+      "sl.role": "Java dasturchi, 2024-yil martgacha stajyor",
+      "sl.date": "2023-yil oktabr – 2024-yil iyun",
+      "sl.1": "Stajirovkadan soʻng Uzbcars loyihasida yagona backend dasturchi boʻlib ishladim.",
+      "sl.2": "Avtomobil markalari va modellari uchun maʼlumotlar bazasi sxemalarini loyihaladim.",
+      "sl.3": "JWT va bir martalik parollar bilan himoyalangan API’lar yaratdim.",
+      "sl.4": "Rasm va videolarni saqlash uchun MinIO, Telegram bildirishnomalari va Excel hisobotlarini integratsiya qildim.",
+      "pr.title": "Ikki servis, bitta hodisa",
+      "pr.about": "Mehmonxona bron qilish loyiham. Ikki servis bir-birini toʻgʻridan-toʻgʻri chaqirmaydi, Kafka orqali muloqot qiladi.",
+      "pr.1": "Mehmonxonalar, xonalar, sharhlar, bronlar va toʻlovlar uchun API. Kafka’ga hodisa yuboradi.",
+      "pr.2": "Kafka’dan bron va bir martalik parol hodisalarini qabul qilib, mehmonga email yuboradi.",
+      "sk.title": "Nimalar bilan ishlayman",
+      "sk.about": "Ish va loyihalarimda foydalangan vositalarim.",
+      "sk.data": "Maʼlumotlar va xabar almashish",
+      "sk.sec": "Xavfsizlik",
+      "sk.test": "Testlash va vositalar",
+      "st.title": "Inha universiteti",
+      "st.role": "Kompyuter fanlari, Toshkent",
+      "st.date": "2030-yilda bitiraman",
+      "st.lang": "Tillar",
+      "st.langs": "Oʻzbek (ona tili), rus (erkin), ingliz (IELTS 6.0)",
+      "st.school": "1-son kasb-hunar maktabi",
+      "st.schoolText": "Kompyuter va dizayn, axborot texnologiyalari, 2026",
+      "co.title": "Menga yozing",
+      "co.about": "Java backend boʻyicha takliflarga ochiqman. Vakansiya haqida yozing.",
+      "pr.code": "Kodni GitHub’da koʻrish",
+      "ui.close": "Yopish"
+    }
+  };
+  const texts = [...document.querySelectorAll('[data-i]')];
+  texts.forEach(e => TEXT.en[e.dataset.i] = e.innerHTML);
+  const langs = [...document.querySelectorAll('.lang button')];
+  const setLang = l => {
+    const t = TEXT[l];
+    document.documentElement.lang = l;
+    document.title = t.title;
+    document.querySelector('meta[name=description]').content = t.desc;
+    texts.forEach(e => e.innerHTML = t[e.dataset.i]);
+    items.forEach((a, i) => a.textContent = t.nav[i]);
+    [$('open'), $('menu'), $('prev'), $('next'), $('lang')].forEach((e, i) => e.setAttribute('aria-label', t.aria[i]));
+    langs.forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  };
+  // Order: ?lang= in the link, then the last choice, then the browser language, then English.
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  const known = l => Object.hasOwn(TEXT, l) ? l : null;
+  setLang(known(new URLSearchParams(location.search).get('lang')) || known(saved)
+    || navigator.languages.map(l => known(l.slice(0, 2).toLowerCase())).find(Boolean) || 'en');
+  langs.forEach(b => b.onclick = () => {
+    setLang(b.dataset.l);
+    try { localStorage.setItem('lang', b.dataset.l); } catch {}
+    history.replaceState(null, '', '?lang=' + b.dataset.l + location.hash);
+  });
 
   let cur = -1, busy = false;
   const update = () => {
